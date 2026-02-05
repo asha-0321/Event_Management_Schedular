@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falling Bubbles from Top</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #001f3f;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .bubble {
+            position: absolute;
+            top: -100px; /* Start from above the viewport */
+            border-radius: 50%;
+            animation: fall 2s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container"></div>
+
+    <script>
+        const container = document.querySelector('.container');
+
+        // Array of different colors
+        const colors = ['#FF5733', '#33FF57', '#3357FF', '#FF33A1', '#A133FF', '#33FFF3'];
+
+        // Function to create bubbles
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            
+            // Set random size and position for the bubble
+            const size = Math.random() * 60 + 20 + 'px';
+            bubble.style.width = size;
+            bubble.style.height = size;
+            bubble.style.left = Math.random() * window.innerWidth + 'px';
+            
+            // Set random color
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            bubble.style.backgroundColor = randomColor;
+            
+            container.appendChild(bubble);
+
+            // Remove the bubble after its animation completes
+            setTimeout(() => {
+                bubble.remove();
+            }, 8000); // matches the animation duration
+        }
+
+        // Continuously create bubbles
+        setInterval(createBubble, 400);
+    </script>
+</body>
+</html>

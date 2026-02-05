@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Diwali Sweets Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: DarkGreen;
+        }
+        header {
+            background: MistyRose;
+            color: DarkGreen;
+            padding: 1rem 0;
+            text-align: center;
+            animation: slideDownFadeIn 2s ease-in-out;
+        }
+
+        @keyframes slideDownFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+        }
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .menu-item {
+            background: Moccasin;
+            border: 1px solid black;
+            border-radius: 10px;
+            margin: 10px;
+            padding: 20px;
+            width: 30%;
+        }
+        .menu-item h3 {
+            margin-top: 0;
+        }
+        .menu-item img {
+            width: 250px; /* Set the desired width */
+            height: 200px; /* Set the desired height */
+            object-fit: cover; /* Ensures that images maintain aspect ratio */
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Diwali</h1>
+        <h2>Sweets Menu</h2>
+    </header>
+    <div class="container">
+        <div class="menu">
+            <!-- Sweets with images -->
+            <div class="menu-item" data-category="Sweets">
+                <h3>Gulab Jamun</h3>
+                <img src="C:/Users/srava/Documents/fswd project/gulab_jamun.jpg" alt="Gulab Jamun">
+            </div>
+
+            <div class="menu-item" data-category="Sweets">
+                <h3>Gajar ka Halwa</h3>
+                <img src="C:/Users/srava/Documents/fswd project/gajar_ka_halwa.jpeg" alt="Gajar ka Halwa">
+            </div>
+
+            <div class="menu-item" data-category="Sweets">
+                <h3>Barfi</h3>
+                <img src="C:/Users/srava/Documents/fswd project/barfi.jpg" alt="Barfi">
+            </div>
+
+            <div class="menu-item" data-category="Sweets">
+                <h3>Laddu</h3>
+                <img src="C:/Users/srava/Documents/fswd project/laddu.jpg" alt="Laddu">
+            </div>
+
+            <div class="menu-item" data-category="Sweets">
+                <h3>Payasam</h3>
+                <img src="C:/Users/srava/Documents/fswd project/payasam.webp" alt="Payasam">
+            </div>
+
+            <!-- New sweets added -->
+            <div class="menu-item" data-category="Sweets">
+                <h3>Rasmalai</h3>
+                <img src="C:/Users/srava/Documents/fswd project/rasmalai.jpg" alt="Rasmalai">
+            </div>
+
+            <div class="menu-item" data-category="Sweets">
+                <h3>Rasgulla</h3>
+                <img src="C:/Users/srava/Documents/fswd project/rasgulla.jpg" alt="Rasgulla">
+            </div>
+
+            <div class="menu-item" data-category="Sweets">
+                <h3>Peda</h3>
+                <img src="C:/Users/srava/Documents/fswd project/peda.webp" alt="Peda">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="icon" type="image/jpg" href="images/ganesh.jpg">
+
+    <style>
+        body {
+            background-image: url('mbg.jpg');
+            background-color: #F08080;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .cfg {
+            background-color: white;
+            border: 2px solid black;
+            color: green;
+            padding: 5px 10px;
+        }
+
+        .back-button {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background-color: darkgreen;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 12px;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+
+        .calendar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .calendar-container img {
+            display: block;
+            margin: 0 auto;
+        }
+
+        .top-right-image {
+            position: absolute;
+            top: -60px;
+            right: -70px;
+            width: 180px; /* Increased the size of the moon image slightly */
+        }
+
+        .bottom-text {
+            position: absolute;
+            bottom: 50px; /* Adjusted to ensure it stays at the bottom */
+            font-weight: bold;
+            font-style: italic;
+            font-size: 65px;
+            color: white;
+            text-align: center;
+            width: 100%;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="calendar-container">
+        <img class="top-right-image" src="images/mmoon-removebg-preview.png" alt="Top Right Image">
+        <img src="m_cal-removebg-preview.png" usemap="#sra" alt="Calendar Image">
+        <map name="sra">
+            <area shape="circle" coords="31,128,13" alt="emo" href="mn details.html" target="_blank">
+        </map>
+    </div>
+
+    <div class="bottom-text">Malid-un-Nabi</div>
+
+    <button class="back-button" onclick="window.location.href='s1.html'" style="position: absolute; bottom: 15px; left: 10px;">Back</button>
+
+</body>
+
+</html>

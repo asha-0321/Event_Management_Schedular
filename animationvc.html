@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinayaka Chaviti Day-to-Day Meals</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('https://example.com/meals-background.jpg'); /* Replace with your meals-related image */
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            position: relative; /* Allows absolute positioning for elements */
+            background-color: black; /* Background color fallback */
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 70px;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            animation: textGlow 3s ease-in-out infinite; /* Apply animation */
+        }
+
+        /* Keyframes for glowing text animation */
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.6), 0 0 30px rgba(255, 255, 255, 0.4);
+                color: #fff;
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.6);
+                color: #f0f0f0;
+            }
+            100% {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.6), 0 0 30px rgba(255, 255, 255, 0.4);
+                color: #fff;
+            }
+        }
+
+        .button-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px; /* To give space for the GIF next to the buttons */
+        }
+
+        .btn-image {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-image:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Dark overlay to dull the image */
+            z-index: 1;
+        }
+
+        .btn-1, .btn-2, .btn-3 {
+            background-image: url('food thali img.jpeg'); /* Replace with your images */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .btn-image b, .btn-image span {
+            position: relative;
+            z-index: 2;
+            font-size: 18px;
+            font-weight: bold;
+            color: whitesmoke;
+            text-align: center;
+            display: block;
+            line-height: 150px;
+        }
+
+        /* Ganesha GIF styling */
+        .ganesha-gif {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            max-height: 50vh; /* Limits the height to 50% of the viewport */
+            max-width: 400px; /* Ensure it doesn’t exceed button width */
+            z-index: 100;
+            filter: drop-shadow(2px 4px 6px black); /* Adds a shadow effect to make it stand out */
+            object-fit: contain; /* Adjusts GIF within the available space */
+        }
+
+        /* Adjustments for smaller screens */
+        @media (max-width: 500px) {
+            .ganesha-gif {
+                max-width: 120px; /* Make GIF smaller on mobile */
+                max-height: 300px; /* Limit the height on smaller devices */
+            }
+
+            .btn-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .btn-image b, .btn-image span {
+                line-height: 100px;
+            }
+        }
+
+        .previous-button {
+            position: absolute;
+            bottom: 8px;
+            left: 10px;
+            background-color: #7d3c98;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 12px;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+
+        /* Bubble Animation */
+        .container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0; /* Make sure it is behind other elements */
+            background-color: black; /* Keep the background black for bubbles */
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            top: -100px; /* Start from above the viewport */
+            border-radius: 50%;
+            animation: fall 3s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Bubbles Animation Container -->
+    <div class="container"></div>
+
+    <!-- Heading for the page -->
+    <h1>Vinayaka Chaviti Day-to-Day Meals</h1>
+
+    <div class="button-container">
+        <a href="vc food menu 1.html"><button class="btn-image btn-1"><b>Day 1</b></button></a>
+        <a href="vc food menu 2.html"><button class="btn-image btn-2"><span><b>Day 2</b></span></button></a>
+        <a href="vc food menu 3.html"><button class="btn-image btn-3"><span><b>Day 3</b></span></button></a>
+    </div>
+
+    <!-- Ganesha GIF -->
+    <img src="ganesha-gif-unscreen.gif" alt="Ganesha GIF" class="ganesha-gif"> <!-- Replace with your Ganesha GIF URL -->
+    
+    <button class="previous-button" onclick="window.location.href='details.html'">Back</button>
+
+    <script>
+        const container = document.querySelector('.container');
+
+        // Array of different colors
+        const colors = ['#FF5733', '#33FF57', '#3357FF', '#FF33A1', '#A133FF', '#33FFF3'];
+
+        // Function to create bubbles
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            
+            // Set random size and position for the bubble
+            const size = Math.random() * 60 + 20 + 'px';
+            bubble.style.width = size;
+            bubble.style.height = size;
+            bubble.style.left = Math.random() * window.innerWidth + 'px';
+            
+            // Set random color
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            bubble.style.backgroundColor = randomColor;
+            
+            container.appendChild(bubble);
+
+            // Remove the bubble after its animation completes
+            setTimeout(() => {
+                bubble.remove();
+            }, 8000); // matches the animation duration
+        }
+
+        // Continuously create bubbles
+        setInterval(createBubble, 400);
+    </script>
+
+</body>
+</html>

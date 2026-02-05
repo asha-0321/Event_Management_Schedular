@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  background-image: url("C:\Users\srava\Documents\fswd project\mus img2.jpg");
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: 100% 100%;
+}
+
+.body1 {
+  font-size: 20px;
+  color: black;
+  font-weight: bold;
+  font-style: italic;
+  text-align: center;
+}
+
+.marquee-wrapper {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  align-items: center;
+}
+
+.marquee-content img {
+  border-radius: 60%;
+  width: 10%;
+  height: 10%;
+  margin: 0 10px;
+}
+
+@keyframes scroll-right {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.marquee-left {
+  animation: scroll-left 15s linear infinite;
+}
+
+.marquee-right {
+  animation: scroll-right 15s linear infinite;
+}
+</style>
+</head>
+<body bgcolor="plum">
+
+<div class="marquee-wrapper">
+  <div class="marquee-content marquee-left">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+  </div>
+</div>
+
+<div class="body1">
+  <h2>
+    Milad-un-Nabi, also known as Mawlid, commemorates the birth of Prophet Muhammad (PBUH), who was born in Mecca on the 12th of Rabi' al-Awwal in 570 CE. The Prophet’s birth is considered a momentous occasion for Muslims, as he is believed to be the final messenger sent by Allah to guide humanity.
+    <br><br>
+    Prophet Muhammad was born into the noble Quraysh tribe, and from a young age, he was known for his honesty and integrity, earning the title "Al-Amin" (The Trustworthy). Orphaned at an early age, he was raised by his grandfather and later his uncle. At the age of 40, Muhammad received his first revelation from Allah through the Angel Jibreel (Gabriel) while meditating in the Cave of Hira. This marked the beginning of his prophethood and the spread of Islam, which emphasized monotheism, compassion, and social justice.
+    <br><br>
+    Milad-un-Nabi is observed by Muslims as a day of reflection on the Prophet's life and teachings. It serves as a reminder of his role in spreading Islam and his exemplary character of kindness, humility, and mercy. Muslims celebrate this day by offering prayers, reciting the Quran, singing praises (naats), and engaging in acts of charity.
+  </h2>
+</div>
+
+<div class="marquee-wrapper">
+  <div class="marquee-content marquee-right">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+    <img src="mus img.jpeg">
+  </div>
+</div>
+
+</body>
+</html>

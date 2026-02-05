@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Options</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .payment-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        select, button {
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .qr-container {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .qr-container img {
+            width: 200px;
+            height: 200px;
+            margin-top: 10px;
+        }
+
+        .cod-message {
+            display: none;
+            font-size: 1.2rem;
+            color: #28a745;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <h1>Select Payment Method</h1>
+        <form id="paymentForm">
+            <label for="paymentMethod">Payment Method:</label>
+            <select id="paymentMethod" name="paymentMethod">
+                <option value="phonepe">PhonePe</option>
+                <option value="gpay">Google Pay</option>
+                <option value="cod">Cash on Delivery</option>
+            </select>
+            <button type="button" id="proceedButton">Proceed</button>
+        </form>
+
+        <div class="qr-container" id="qrContainer">
+            <h2>Scan the QR Code</h2>
+            <img id="qrCode" src="https://static.vecteezy.com/system/resources/previews/011/026/519/non_2x/scan-me-phone-tag-qrcode-scan-to-pay-with-mobile-app-qr-code-for-smartphone-isolated-illustration-on-a-white-background-illustration-vector.jpg" alt="QR Code">
+        </div>
+
+        <div class="cod-message" id="codMessage">
+            <p>Cash on Delivery selected. Please keep the exact amount ready.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("proceedButton").addEventListener("click", () => {
+            const paymentMethod = document.getElementById("paymentMethod").value;
+            const qrContainer = document.getElementById("qrContainer");
+            const codMessage = document.getElementById("codMessage");
+            const qrCode = document.getElementById("qrCode");
+
+            // Reset visibility of sections
+            qrContainer.style.display = "none";
+            codMessage.style.display = "none";
+
+            if (paymentMethod === "phonepe") {
+                qrCode.src = "https://static.vecteezy.com/system/resources/previews/011/026/519/non_2x/scan-me-phone-tag-qrcode-scan-to-pay-with-mobile-app-qr-code-for-smartphone-isolated-illustration-on-a-white-background-illustration-vector.jpg"; // Replace with the actual PhonePe QR code image link
+                qrContainer.style.display = "block";
+            } else if (paymentMethod === "gpay") {
+                qrCode.src = "https://static.vecteezy.com/system/resources/previews/011/026/519/non_2x/scan-me-phone-tag-qrcode-scan-to-pay-with-mobile-app-qr-code-for-smartphone-isolated-illustration-on-a-white-background-illustration-vector.jpg"; // Replace with the actual Google Pay QR code image link
+                qrContainer.style.display = "block";
+            } else if (paymentMethod === "cod") {
+                codMessage.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>

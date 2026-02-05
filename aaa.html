@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>vc food menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('dark.jpg') ;
+        }
+        header {
+            background:   #d2b4de   ;
+            color:black;
+            padding: 1rem 0;
+            text-align: center;
+            animation: slideDownFadeIn 4s ease-in-out;
+        }
+
+        @keyframes slideDownFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+        }
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .menu-item {
+            background:   #808b96 ;
+            border: 1px solid-black;
+            border-radius: 10px;
+            margin: 10px;
+            padding: 20px;
+            width: 30%;
+        }
+        .menu-item h3 {
+            margin-top: 0;
+        }
+  
+        select {
+            padding: 10px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DUSSEHERA</h1>
+        <h2>Food Menu</h2>
+        <h4>DAY-2</h4>
+    </header>
+    <div class="container">
+        <select id="category" onchange="filterMenu()">
+            <option value="all">All Categories</option>
+            <option value="main">Prasadam</option>
+            <option value="Starters">Starters</option>
+            <option value="Sweets">Sweets</option>
+            <option value="Main Course">Main Course</option>
+            <option value="Sides">Sides</option>
+
+        </select>
+        <div class="menu">
+            <div class="menu-item" data-category="main">
+                <h3>Chitrannam</h3>
+                <p>Rice mixed with lemon juice, turmeric, and spices, often garnished with peanuts and curry leaves. It has a fresh, tangy taste.</p>
+                <img src="C:\Users\srava\Documents\fswd project\chitrannam img.jpg" alt="chitrannam" width="100%" height="60%">
+            </div>                                            
+            <div class="menu-item" data-category="Starters">
+                <h3>vada<img src="vada.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>Bhajji<img src="bhajji.webp" style="border-radius:50%" width="12%" height="12%"></h3>
+                 <h3>Veg Cutlet<img src="veg cutlet img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+              </div>
+
+
+
+
+            <div class="menu-item" data-category="Sweets">
+                <h3>Rasgulla<img src="rasagulla img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>KesarHalwa<img src="kesari img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>Kova<img src="kova.png" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>Ras malai<img src="Rasmalai.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>Ladoo<img src="ladoo img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+            </div>
+
+
+
+       
+           <div class="menu-item" data-category="Main Course">
+                <h3>Chitrannam<img src="chitrannam img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>White Rice<img src="white rice img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>paneer curry<img src="paneer curry img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>califlower fry<img src="cauliflower fry img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3> Chana Masala<img src="chana masala img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>Rasam<img src="rasam img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>Sambar<img src="sambar img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+           </div>
+
+
+
+          <div class="menu-item" data-category="Sides">
+                <h3>Coconut chutney<img src="coconut chutny img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>Pickles<img src="pickles img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>Papad<img src="papad img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>Raita<img src="raita img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+                <h3>Salad<img src="salad img.jpg" style="border-radius:50%" width="12%" height="12%"></h3>
+
+           </div>
+
+   </div>
+    </div>
+ <script>
+        function filterMenu() {
+            const category = document.getElementById('category').value;
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+   </body>
+</html>

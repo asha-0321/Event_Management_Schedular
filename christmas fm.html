@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Christmas Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #C7B8EA;
+        }
+        header {
+            background: rosybrown;
+            color: green; /* Corrected color */
+            padding: 1rem 0;
+            text-align: center;
+            animation: slideDownFadeIn 2s ease-in-out;
+        }
+
+        @keyframes slideDownFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+        }
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .menu-item {
+            background: lightslategrey;
+            border: 1px solid black;
+            border-radius: 10px;
+            margin: 10px;
+            padding: 20px;
+            width: 30%;
+        }
+        .menu-item h3 {
+            margin-top: 0;
+        }
+        select, .submit-btn {
+            padding: 10px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .submit-btn {
+            background-color: darkgreen;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: darkolivegreen;
+        }
+        .selected-items {
+            background-color: mistyrose;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Christmas</h1>
+        <h2>Food Menu</h2>
+    </header>
+    <div class="container">
+        <select id="category" onchange="filterMenu()">
+            <option value="all">All Categories</option>
+            <option value="main">Main</option>
+            <option value="Starters">Starters</option>
+            <option value="Sweets">Desserts</option>
+            <option value="Sides">Sides</option>
+        </select>
+        <form id="menuForm" onsubmit="return showSelectedItems(event)">
+            <div class="menu">
+                <div class="menu-item" data-category="main">
+                    <label><input type="checkbox" name="foodItem" value="roast turkey - Rs.30" data-cost="30"> Roast Turkey - Rs.30 <img src="roast_turkey.webp" style="border-radius:50%" width="12%" height="12%"></label><br>
+                    <label><input type="checkbox" name="foodItem" value="stuffed chicken - Rs.25" data-cost="25"> Stuffed Chicken - Rs.25 <img src="stuffed_chicken.jpg" style="border-radius:50%" width="12%" height="12%"></label><br>
+                    <label><input type="checkbox" name="foodItem" value="ham pineapple - Rs.20" data-cost="20"> Ham Pineapple - Rs.20 <img src="ham_pineapple.jpeg" style="border-radius:50%" width="12%" height="12%"></label><br>
+                </div>
+                
+                <div class="menu-item" data-category="Starters">
+                    <label><input type="checkbox" name="foodItem" value="deviled eggs - Rs.15" data-cost="15"> Deviled Eggs - Rs.15 <img src="deviled_eggs.jpg" style="border-radius:50%" width="12%" height="12%"></label><br>
+                    <label><input type="checkbox" name="foodItem" value="stuffed mushrooms - Rs.10" data-cost="10"> Stuffed Mushrooms - Rs.10 <img src="stuffed_mushrooms.jpg" style="border-radius:50%" width="12%" height="12%"></label><br>
+                    <label><input type="checkbox" name="foodItem" value="bruschetta - Rs.15" data-cost="15"> Bruschetta - Rs.15 <img src="bruschetta.jpg" style="border-radius:50%" width="12%" height="12%"></label><br>
+                </div>
+
+                <div class="menu-item" data-category="Desserts">
+                    <label><input type="checkbox" name="foodItem" value="christmas_pudding - Rs.20" data-cost="20"> Christmas Pudding - Rs.20 <img src="christmas_pudding.jpeg" style="border-radius:50%" width="12%" height="12%"></label><br>
+                    <label><input type="checkbox" name="foodItem" value="fruit_cake - Rs.25" data-cost="25"> Fruit Cake - Rs.25 <img src="fruit_cake.jpeg" style="border-radius:50%" width="12%" height="12%"></label><br>
+                    <label><input type="checkbox" name="foodItem" value="yule_log - Rs.30" data-cost="30"> Yule Log - Rs.30 <img src="yule_log.jpg" style="border-radius:50%" width="12%" height="12%"></label><br>
+                </div>
+
+                <div class="menu-item" data-category="Sides">
+                    <label><input type="checkbox" name="foodItem" value="mashed_potatoes - Rs.10" data-cost="10"> Mashed Potatoes - Rs.10 <img src="mashed_potatoes.jpg" style="border-radius:50%" width="12%" height="12%"></label><br>
+                    <label><input type="checkbox" name="foodItem" value="cranberry_sauce - Rs.15" data-cost="15"> Cranberry Sauce - Rs.15 <img src="cranberry_sauce.jpg" style="border-radius:50%" width="12%" height="12%"></label><br>
+                    <label><input type="checkbox" name="foodItem" value="gravy - Rs.10" data-cost="10"> Gravy - Rs.10 <img src="gravy.webp" style="border-radius:50%" width="12%" height="12%"></label><br>
+                    <label><input type="checkbox" name="foodItem" value="stuffing - Rs.20" data-cost="20"> Stuffing - Rs.20 <img src="stuffing.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+
+        <div class="selected-items" id="selectedItems" style="display:none;">
+            <h3>Selected Items:</h3>
+            <div id="itemsList"></div>
+            <div id="totalCost"></div>
+            <label for="numPeople">Number of People:</label>
+            <input type="number" id="numPeople" min="1" value="1" oninput="calculateTotal()">
+            <div id="totalAmount"></div>
+            <button onclick="redirectToSuccessPage()" class="submit-btn">Confirm</button>
+        </div>
+    </div>
+
+    <script>
+        function filterMenu() {
+            const category = document.getElementById('category').value;
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                item.style.display = (category === 'all' || item.getAttribute('data-category') === category) ? 'block' : 'none';
+            });
+        }
+
+        function showSelectedItems(event) {
+            event.preventDefault();
+            const checkedItems = document.querySelectorAll('input[name="foodItem"]:checked');
+            const itemsList = document.getElementById('itemsList');
+            const totalCostDisplay = document.getElementById('totalCost');
+            itemsList.innerHTML = '';
+            let totalCost = 0;
+
+            checkedItems.forEach(item => {
+                const listItem = document.createElement('div');
+                listItem.textContent = item.value;
+                itemsList.appendChild(listItem);
+                totalCost += parseInt(item.getAttribute('data-cost'));
+            });
+
+            totalCostDisplay.textContent = `Total Cost: Rs.${totalCost}`;
+            document.getElementById('selectedItems').style.display = 'block';
+            document.getElementById('totalAmount').innerHTML = '';
+        }
+
+        function calculateTotal() {
+            const numPeople = document.getElementById('numPeople').value;
+            const totalCost = document.getElementById('totalCost').textContent.replace('Total Cost: Rs.', '');
+            const totalAmountDisplay = document.getElementById('totalAmount');
+
+            if (numPeople > 0 && totalCost) {
+                const totalAmount = totalCost * numPeople;
+                totalAmountDisplay.textContent = `Total Amount for ${numPeople} people: Rs.${totalAmount}`;
+            } else {
+                totalAmountDisplay.textContent = '';
+            }
+        }
+
+        function redirectToSuccessPage() {
+            const totalCost = document.getElementById('totalCost').textContent.replace('Total Cost: Rs.', '');
+            const numPeople = document.getElementById('numPeople').value;
+            if (totalCost && numPeople > 0) {
+                const totalAmount = totalCost * numPeople;
+                const url = `csuccess.html?totalAmount=${totalAmount}&numPeople=${numPeople}`;
+                window.location.href = url;
+            }
+        }
+        
+    </script>
+</body>
+</html>

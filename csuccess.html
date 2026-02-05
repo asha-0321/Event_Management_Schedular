@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Success</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            background-image: url('https://wallpapers.com/images/featured/food-4k-1pf6px6ryqfjtnyr.jpg');
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #C7B8EA;
+        }
+        .message-box {
+            background-color: mistyrose;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="message-box">
+        <h1>Order Successful!</h1>
+        <p id="details"></p>
+    </div>
+
+    <script>
+        function displayDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const totalAmount = urlParams.get('totalAmount');
+            const numPeople = urlParams.get('numPeople');
+            document.getElementById('details').textContent = `Total Amount: Rs.${totalAmount} for ${numPeople} people.`;
+        }
+        window.onload = displayDetails;
+    </script>
+     <button class="back-button" onclick="window.location.href='christdetails.html'" style="position: absolute; bottom: 15px; left: 10px;">Back</button>
+     <button class="back-button" onclick="window.location.href='print.html'" style="position: absolute; bottom: 15px; right: 15px;">print</button>
+     <button class="back-button" onclick="window.location.href='pay4.html'" style="position: absolute; bottom: 15px; middle: 15px;">pay</button>
+            
+</body>
+</html>

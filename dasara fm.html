@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasara Day-to-Day Meals</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #000000; /* Black background */
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        /* Glowing animation for h1 */
+        h1 {
+            color: #ff8c00; /* Orange color */
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 0 0 10px rgba(255, 140, 0, 0.7), 0 0 20px rgba(255, 140, 0, 0.7), 0 0 30px rgba(255, 140, 0, 0.7);
+            animation: glow 2s ease-in-out infinite;
+            font-family: 'Lucida Sans', 'Lucida Grande', Geneva, sans-serif;
+        }
+
+        /* Define the glow animation */
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 10px rgba(255, 140, 0, 0.7), 0 0 20px rgba(255, 140, 0, 0.7), 0 0 30px rgba(255, 140, 0, 0.7);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 165, 0, 1), 0 0 30px rgba(255, 165, 0, 1), 0 0 40px rgba(255, 165, 0, 1);
+            }
+            100% {
+                text-shadow: 0 0 10px rgba(255, 140, 0, 0.7), 0 0 20px rgba(255, 140, 0, 0.7), 0 0 30px rgba(255, 140, 0, 0.7);
+            }
+        }
+
+        /* Button container */
+        .button-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            justify-items: center;
+        }
+
+        /* Styling for the 9 attractive square buttons */
+        .btn-food {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.3s ease;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .btn-food:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 165, 0, 0.7); /* Orange shadow on hover */
+        }
+
+        .btn-food::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* Dark overlay for better text visibility */
+            z-index: 1;
+        }
+
+        /* Animating the text inside the button */
+        .btn-food b {
+            position: relative;
+            z-index: 2;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            text-align: center;
+            line-height: 150px;
+            animation: pulse 2s infinite ease-in-out; /* Pulse animation */
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Define the pulse animation for button text */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Buttons background (with images for each day) */
+        .btn-1 { background-image: url('images/pulihora img.jpg'); }
+        .btn-2 { background-image: url('images/chitrannam img.jpg'); }
+        .btn-3 { background-image: url('images/kesari img.jpg'); }
+        .btn-4 { background-image: url('images/ladoo img.jpg'); }
+        .btn-5 { background-image: url('images/coconut rice img.jpg'); }
+        .btn-6 { background-image: url('images/khichidi img.jpg'); }
+        .btn-7 { background-image: url('images/sakkarai Pongal img.jpg'); }
+        .btn-8 { background-image: url('images/curd rice img.jpg'); }
+        .btn-9 { background-image: url('images/sweet Pongal img.jpg'); }
+
+        /* Responsive design for mobile */
+        @media (max-width: 768px) {
+            .button-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .btn-food {
+                width: 120px;
+                height: 120px;
+            }
+
+            .btn-food b {
+                font-size: 18px;
+                line-height: 120px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .button-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .btn-food {
+                width: 100px;
+                height: 100px;
+            }
+
+            .btn-food b {
+                font-size: 16px;
+                line-height: 100px;
+            }
+        }
+        
+        /* Back button styling */
+        .previous-button {
+            position: absolute;
+            bottom: 8px;
+            left: 10px;
+            background-color: #7d3c98;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 12px;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+
+        .previous-button:hover {
+            background-color: #6a2788;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Heading for the page -->
+    <h1>Dasara Day-to-Day Meals</h1>
+
+    <!-- Button container with 9 attractive square buttons -->
+    <div class="button-container">
+        <a href="dussehra fm 1.html"><button class="btn-food btn-1"><b>Day 1</b></button></a>
+        <a href="dussehra fm 2.html"><button class="btn-food btn-2"><b>Day 2</b></button></a>
+        <a href="dussehra fm 3.html"><button class="btn-food btn-3"><b>Day 3</b></button></a>
+        <a href="dussehra fm 4.html"><button class="btn-food btn-4"><b>Day 4</b></button></a>
+        <a href="dussehra fm 5.html"><button class="btn-food btn-5"><b>Day 5</b></button></a>
+        <a href="dussehra fm 6.html"><button class="btn-food btn-6"><b>Day 6</b></button></a>
+        <a href="dussehra fm 7.html"><button class="btn-food btn-7"><b>Day 7</b></button></a>
+        <a href="dussehra fm 8.html"><button class="btn-food btn-8"><b>Day 8</b></button></a>
+        <a href="dussehra fm 9.html"><button class="btn-food btn-9"><b>Day 9</b></button></a>
+    </div>
+
+    <!-- Back button -->
+    <button class="previous-button" onclick="window.location.href='ddetails.html'">Back</button>
+
+</body>
+</html>

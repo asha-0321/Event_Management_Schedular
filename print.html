@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Print Options</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .print-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            width: 300px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, button {
+            padding: 8px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="print-container">
+        <h1>Custom Print Options</h1>
+        <form id="printOptionsForm">
+            <label for="copies">Number of Copies:</label>
+            <input type="number" id="copies" name="copies" min="1" value="1">
+
+            <label for="pageSize">Page Size:</label>
+            <select id="pageSize" name="pageSize">
+                <option value="A4">A4</option>
+                <option value="A5">A5</option>
+                <option value="Letter">Letter</option>
+                <option value="Legal">Legal</option>
+            </select>
+
+            <label for="layout">Layout:</label>
+            <select id="layout" name="layout">
+                <option value="portrait">Portrait</option>
+                <option value="landscape">Landscape</option>
+            </select>
+
+            <label for="color">Color Options:</label>
+            <select id="color" name="color">
+                <option value="color">Color</option>
+                <option value="black-white">Black & White</option>
+            </select>
+
+            <button type="button" id="printButton">Print</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("printButton").addEventListener("click", () => {
+            const copies = document.getElementById("copies").value;
+            const pageSize = document.getElementById("pageSize").value;
+            const layout = document.getElementById("layout").value;
+            const color = document.getElementById("color").value;
+
+            // Configure the print options
+            const printConfig = `
+                Copies: ${copies}
+                Page Size: ${pageSize}
+                Layout: ${layout}
+                Color: ${color}
+            `;
+
+            // Display a summary before printing (optional)
+            if (confirm(`Print with the following settings?\n\n${printConfig}`)) {
+                window.print();
+            }
+        });
+    </script>
+    <button class="back-button" onclick="window.location.href='details.html'" style="position: absolute; bottom: 15px; left: 10px;">Back</button>
+</body>
+</html>

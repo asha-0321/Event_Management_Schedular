@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>VC Food Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: DarkGreen;
+        }
+        header {
+            background: MistyRose;
+            color: DarkGreen;
+            padding: 1rem 0;
+            text-align: center;
+            animation: slideDownFadeIn 2s ease-in-out;
+        }
+
+        @keyframes slideDownFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+        }
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .menu-item {
+            background: Moccasin;
+            border: 1px solid black;
+            border-radius: 10px;
+            margin: 10px;
+            padding: 20px;
+            width: 30%;
+        }
+        .menu-item h3 {
+            margin-top: 0;
+        }
+        select, .submit-btn  {
+            padding: 10px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .submit-btn {
+            background-color: white;
+            color: black;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: DarkOliveGreen;
+        }
+        .selected-items {
+            background-color: MistyRose;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>VINAYAKA CHAVITHI</h1>
+        <h2>Food Menu</h2>
+        <h4>DAY-3</h4>
+    </header>
+    <div class="container">
+        <select id="category" onchange="filterMenu()">
+            <option value="all">All Categories</option>
+            <option value="main">Prasadam</option>
+            <option value="Starters">Starters</option>
+            <option value="Sweets">Sweets</option>
+            <option value="Main Course">Main Course</option>
+            <option value="Sides">Sides</option>
+        </select>
+        <form id="menuForm" onsubmit="return showSelectedItems(event)">
+            <div class="menu">
+                <div class="menu-item" data-category="main">
+                    <label><input type="checkbox" name="foodItem" value="Bellam Kudumulu - Rs.30" data-cost="30"> Bellam Kudumulu - Rs.30<img src="images/kudumulu.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Paramannam - Rs.40" data-cost="40"> Paramannam - Rs.40 <img src="images/paramannam.webp" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Chalimidi,Vadapappu - Rs.25" data-cost="25"> Chalimidi,Vadapappu- Rs.25 <img src="images/Chalimidi.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Panakam - Rs.20" data-cost="20"> Panakam- Rs.20<img src="images/Panakam-Recipe.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Curd Rice - Rs.15" data-cost="15"> Curd Rice - Rs.15 <img src="images/curd img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                </div>
+                            
+                <div class="menu-item" data-category="Starters">
+                    <label><input type="checkbox" name="foodItem" value="Dahi vada - Rs.25" data-cost="25"> Dahi vada- Rs.25 <img src="images/dahi-vada.webp" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Punugulu - Rs.20" data-cost="20"> Punugulu- Rs.20 <img src="images/punugulu.jpeg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Veg Cutlet - Rs.30" data-cost="30"> Veg Cutlet- Rs.30 <img src="images/veg cutlet img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                </div>
+
+                <div class="menu-item" data-category="Sweets">
+                    <label><input type="checkbox" name="foodItem" value="Kaju Katli - Rs.40" data-cost="40"> Kaju Katli- Rs.40 <img src="images/kaju katli img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Halwa - Rs.30" data-cost="30"> Halwa- Rs.30 <img src="images/halwa img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Rasgulla - Rs.25" data-cost="25"> Rasgulla- Rs.25 <img src="images/rasagulla img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Jilebi - Rs.35" data-cost="35"> Jilebi- Rs.35 <img src="images/jelebi.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                </div>
+
+                <div class="menu-item" data-category="Main Course">
+                    <label><input type="checkbox" name="foodItem" value="Lemon Rice - Rs.30" data-cost="30"> Lemon Rice - Rs.30<img src="images/lemon rice.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="White Rice - Rs.25" data-cost="25"> White Rice- Rs.25 <img src="images/white rice img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Palak Paneer - Rs.50" data-cost="50"> Palak Paneer- Rs.50 <img src="images/palak paneer img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Potato curry - Rs.20" data-cost="20"> Potato curry- Rs.20 <img src="images/potato fry img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Pappu - Rs.25" data-cost="25"> Pappu- Rs.25 <img src="images/pappu img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Rasam - Rs.30" data-cost="30"> Rasam- Rs.30 <img src="images/rasam img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Sambar - Rs.35" data-cost="35"> Sambar- Rs.35 <img src="images/sambar img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                </div>
+
+                <div class="menu-item" data-category="Sides">
+                    <label><input type="checkbox" name="foodItem" value="Tomato chutney - Rs.15" data-cost="15"> Tomato chutney- Rs.15 <img src="images/tomato chutney img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Pickles - Rs.10" data-cost="10"> Pickles- Rs.10<img src="images/pickles img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Papad - Rs.10" data-cost="10"> Papad- Rs.10<img src="images/papad img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                    <br>
+                    <label><input type="checkbox" name="foodItem" value="Raita - Rs.20" data-cost="20"> Raita- Rs.20 <img src="images/raita img.jpg" style="border-radius:50%" width="12%" height="12%"></label>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+
+        <div class="selected-items" id="selectedItems" style="display:none;">
+            <h3>Selected Items:</h3>
+            <div id="itemsList"></div>
+            <div id="totalCost"></div>
+            <label for="numPeople">Number of People:</label>
+            <input type="number" id="numPeople" min="1" value="1" oninput="calculateTotal()">
+            <div id="totalAmount"></div>
+            <button onclick="redirectToSuccessPage()" class="submit-btn">Confirm</button>
+        </div>
+    </div>
+
+    <script>
+        function filterMenu() {
+            const category = document.getElementById('category').value;
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function showSelectedItems(event) {
+            event.preventDefault(); // Prevent form submission
+            const checkedItems = document.querySelectorAll('input[name="foodItem"]:checked');
+            const itemsList = document.getElementById('itemsList');
+            const totalCostDisplay = document.getElementById('totalCost');
+            itemsList.innerHTML = ''; // Clear previous list
+            let totalCost = 0;
+
+            checkedItems.forEach(item => {
+                const listItem = document.createElement('div');
+                listItem.textContent = item.value; // Display selected item value
+                itemsList.appendChild(listItem);
+                totalCost += parseInt(item.getAttribute('data-cost')); // Add to total cost
+            });
+
+            totalCostDisplay.textContent = `Total Cost: Rs.${totalCost}`;
+
+            // Show the selected items section
+            document.getElementById('selectedItems').style.display = 'block';
+
+            // Reset total amount display
+            document.getElementById('totalAmount').innerHTML = '';
+        }
+
+        function calculateTotal() {
+            const numPeople = document.getElementById('numPeople').value;
+            const totalCost = document.getElementById('totalCost').textContent.replace('Total Cost: Rs.', '');
+            const totalAmountDisplay = document.getElementById('totalAmount');
+
+            if (numPeople > 0 && totalCost) {
+                const totalAmount = totalCost * numPeople;
+                totalAmountDisplay.textContent = `Total Amount for ${numPeople} people: Rs.${totalAmount}`;
+            } else {
+                totalAmountDisplay.textContent = '';
+            }
+        }
+        function redirectToSuccessPage() {
+            const totalCost = document.getElementById('totalCost').textContent.replace('Total Cost: Rs.', '');
+            const numPeople = document.getElementById('numPeople').value;
+            if (totalCost && numPeople > 0) {
+                const totalAmount = totalCost * numPeople;
+                const url = `vsuccess.html?totalAmount=${totalAmount}&numPeople=${numPeople}`;
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>

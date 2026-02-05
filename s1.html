@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<style>
+		/* Styling the body */
+		body {
+			margin: 0;
+			padding: 0;
+		}
+
+		/* Styling section, giving background
+			image and dimensions */
+		section {
+			width: 100%;
+			height: 100vh;
+			background-image:
+				url(
+'background3.jpg'
+				);
+			background-size: cover;
+		}
+
+		/* Styling the left floating section */
+		section .leftBox {
+			width: 50%;
+			height: 100%;
+			float: left;
+			padding: 50px;
+			box-sizing: border-box;
+		}
+
+		/* Styling the background of 
+			left floating section */
+		section .leftBox .content {
+			color: #fff;
+			background: rgba(0, 0, 0, 0.5);
+			padding: 40px;
+			transition: .5s;
+		}
+
+		/* Styling the hover effect 
+			of left floating section */
+		section .leftBox .content:hover {
+			background: #e91e63;
+		}
+
+		/* Styling the header of left 
+			floating section */
+		section .leftBox .content h1 {
+			margin: 0;
+			padding: 0;
+			font-size: 50px;
+			text-transform: uppercase;
+		}
+
+		/* Styling the paragraph of 
+			left floating section */
+		section .leftBox .content p {
+			margin: 10px 0 0;
+			padding: 0;
+		}
+
+		/* Styling the three events section */
+		section .events {
+			position: relative;
+			width: 50%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.5);
+			float: right;
+			box-sizing: border-box;
+		}
+
+		/* Styling the links of 
+		the events section */
+		section .events ul {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			margin: 0;
+			padding: 40px;
+			box-sizing: border-box;
+		}
+
+		/* Styling the lists of the event section */
+		section .events ul li {
+			list-style: none;
+			background: #fff;
+			box-sizing: border-box;
+			height: 200px;
+			margin: 15px 0;
+		}
+
+		/* Styling the time class of events section */
+		section .events ul li .time {
+			position: relative;
+			padding: 20px;
+			background: #262626;
+			box-sizing: border-box;
+			width: 30%;
+			height: 100%;
+			float: left;
+			text-align: center;
+			transition: .5s;
+		}
+
+		/* Styling the hover effect
+			of events section */
+		section .events ul li:hover .time {
+			background: #e91e63;
+		}
+
+		/* Styling the header of time 
+			class of events section */
+		section .events ul li .time h2 {
+			position: absolute;
+			margin: 0;
+			padding: 0;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			color: #fff;
+			font-size: 60px;
+			line-height: 30px;
+		}
+
+		/* Styling the texts of time 
+		class of events section */
+		section .events ul li .time h2 span {
+			font-size: 30px;
+		}
+
+		/* Styling the details 
+		class of events section */
+		section .events ul li .details {
+			padding: 20px;
+			background: #fff;
+			box-sizing: border-box;
+			width: 70%;
+			height: 100%;
+			float: left;
+		}
+
+		/* Styling the header of the 
+		details class of events section */
+		section .events ul li .details h3 {
+			position: relative;
+			margin: 0;
+			padding: 0;
+			font-size: 22px;
+		}
+
+		/* Styling the lists of details 
+		class of events section */
+		section .events ul li .details p {
+			position: relative;
+			margin: 10px 0 0;
+			padding: 0;
+			font-size: 16px;
+		}
+
+		/* Styling the links of details
+		class of events section */
+		section .events ul li .details a {
+			display: inline-block;
+			text-decoration: none;
+			padding: 10px 15px;
+			border: 1.5px solid #262626;
+			margin-top: 8px;
+			font-size: 18px;
+			transition: .5s;
+		}
+
+		/* Styling the details class's hover effect */
+		section .events ul li .details a:hover {
+			background: #e91e63;
+			color: #fff;
+			border-color: #e91e63;
+		}
+		/* Update the events section to have a scrollbar and show only the first three events initially */
+		.events ul {
+			height: 100vh; /* Set the height of the events list to the viewport height */
+			overflow-y: auto; /* Add scrollbar to the events list */
+		}
+		
+		.events ul li {
+			margin-bottom: 20px; /* Add margin bottom to each event */
+		}
+
+	</style>
+</head>
+
+<body>
+	<section>
+		<div class="leftBox">
+			<div class="content">
+				<h1>
+					Event Schedular
+				</h1>
+				<h3><p><i><ul>
+					<li>"Event Scheduler: A Powerful Tool for Organizing Your Events"</li>
+
+
+                                      <li>Take control of your events with our intuitive Event Scheduler.</li>
+                                    <li>This robust system enables you to effortlessly plan, schedule, and manage various events, appointments, and tasks.</li>
+                                     <li>With a user-friendly interface, you can easily create and edit events, set reminders, and invite attendees.</li>
+				</ul></i></p></h3>
+			</div>
+		</div>
+		<div class="events">
+			<ul>
+				<li>
+					<div class="time">
+						<a href="vinayaka.html"><h2>07 <br><span>Sept</span></h2></a>
+					</div>
+					<div class="details">
+						<h3>
+							Vinayaka Chavithi
+						</h3>
+						<p>
+							 	Vinayaka Chavithi, a joyous Hindu festival,
+Celebrates Lord Ganesha's birth with love and festivity.
+Remover of obstacles, patron of knowledge and wisdom true,
+Seek his blessings for a smooth life, with faith and devotion anew.	</p>
+						<a href="vc details.html">View Details</a>
+					</div>
+					<div style="clear: both;"></div>
+				</li>
+				<li>
+					<div class="time">
+						<h2>
+						<a href="dasara.html"><h2>12 <br><span>Oct</span></h2></a>
+						</h2>
+					</div>
+					<div class="details">
+						<h3>
+							Dusshera
+						</h3>
+						<p>
+							a day of reverence and prayer,
+Marks the occasion of Lord Ganesha's idol immersion with care.
+Devotees gather to bid farewell to the Lord,
+Seeking his continued blessings, as he returns to his abode.						</p>
+						<a href="dusshera details.html">View Details</a>
+					</div>
+					<div style="clear:both;"></div>
+				</li>
+				<li>
+					<div class="time">
+						
+					<a href="d.html">	<h2>31 <br><span>Oct</span></h2></a>
+						
+					</div>
+					<div class="details">
+						<h3>
+							Diwali
+						</h3>
+						<p>
+							 the festival of lights so bright,
+Celebrates the triumph of good over darkness and night.
+Lamps and candles illuminate homes with glee,
+A joyous occasion for family, friends, and prosperity.						<a href="diwali details.html">View Details</a>
+					</div>
+					<div style="clear:both;"></div>
+				</li>
+				<li>
+					<div class="time">
+						
+					<a href="christ cal.html">	<h2>25 <br><span>Dec</span></h2></a>
+						
+					</div>
+					<div class="details">
+						<h3>
+							Christmas
+						</h3>
+						<p>
+							Christmas is a celebration that holds multiple meanings, encompassing religious, cultural, and personal significance. As a cultural phenomenon, Christmas has evolved over centuries.					<a href="christmas details.html">View Details</a>
+					</div>
+					<div style="clear:both;"></div>
+				</li><li>
+					<div class="time">
+						
+					<a href="mus cal.html">	<h2>16<br><span>Sept</span></h2></a>
+						
+					</div>
+					<div class="details">
+						<h3>
+							Malid-un-Nabi
+						</h3>
+						<p>
+							Milad-un-Nabi, also known as Mawlid or Eid-e-Milad, is a significant Islamic festival commemorating the birth of Prophet Muhammad (PBUH). Observed on the 12th day of Rabi.					<a href="mus details.html">View Details</a>
+					</div>
+					<div style="clear:both;"></div>
+				</li>
+			</ul>
+		</div>
+	</section>
+    <a href="vinayaka.html">
+</body>
+
+</html>
